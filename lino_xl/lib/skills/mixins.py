@@ -75,7 +75,7 @@ class Feasible(dd.Model):
         def setup_parameters(cls, fields):
             super(Feasible,cls).setup_parameters(fields)
             fields.update(
-                feasable_by = dd.ForeignKey(
+                feasible_by = dd.ForeignKey(
                     # settings.SITE.user_model,
                     dd.plugins.skills.end_user_model,
                     verbose_name=_("Feasable by"),
@@ -86,16 +86,16 @@ class Feasible(dd.Model):
             qs = super(Feasible, cls).get_request_queryset(ar)
             pv = ar.param_values
 
-            if pv.feasable_by:
+            if pv.feasible_by:
                 # show only tickets which have at least one demand that
                 # matches a skill supply authored by the specified user.
                 skills = set()
                 for fac in rt.models.skills.Skill.objects.filter(
-                        competence__end_user=pv.feasable_by):
+                        competence__end_user=pv.feasible_by):
                     skills |= set(fac.get_parental_line())
                 # if True:  # TODO: test whether supplier_model inherits from User
                 #     for fac in rt.models.skills.Skill.objects.filter(
-                #             competence__user=pv.feasable_by):
+                #             competence__user=pv.feasible_by):
                 #         skills |= set(fac.get_parental_line())
                 qs = qs.filter(demand__skill__in=skills)
                 qs = qs.distinct()
